@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ProfesSection from '../components/ProfesSection.astro';
+import ServiciosSection from '../components/ServiciosSection.astro';
+import GaleriaSection from '../components/GaleriaSection.astro';
+import TestimoniosSection from '../components/TestimoniosSection.astro';
+import UbicacionSection from '../components/UbicacionSection.astro';
+import ContactoSection from '../components/ContactoSection.astro';
+import FooterSection from '../components/FooterSection.astro';
+---
+
+<BaseLayout
+  title="Flexo Pilates — Estudio de Pilates en Guaymallén, Mendoza"
+  description="Pilates te hace feliz. El movimiento cura y te hace más fuerte. Estudio de Pilates en Guaymallén, Mendoza. Clases en máquinas y mat para todos los niveles."
+>
+  <Nav />
+  <main>
+    <HeroSection />
+    <ProfesSection />
+    <ServiciosSection />
+    <GaleriaSection />
+    <TestimoniosSection />
+    <UbicacionSection />
+    <ContactoSection />
+  </main>
+  <FooterSection />
+</BaseLayout>
+
+<script>
+  import('../scripts/scroll-animations');
+</script>

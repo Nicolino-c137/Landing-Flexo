@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import profes1Img from '../assets/images/profes.jpg';
+import profes2Img from '../assets/images/profes2.jpg';
+---
+
+<section id="nosotras" class="py-24 md:py-32 bg-[var(--color-surface-alt)]" data-nav-color="light", style="padding-top: 5rem; padding-bottom: 5rem;">
+  <div class="section-container">
+
+    <!-- Label -->
+    <p class="label-upper text-[var(--color-primary)] mb-4 fade-in" style="margin-bottom: 1.5rem;">Sobre nosotras</p>
+
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 w-full items-center">
+
+      <!-- Texto -->
+      <div class="fade-in">
+        <h2 class="heading-xl text-[var(--color-text)]" style="margin-bottom: 1.5rem;">
+          Un espacio donde el cuerpo se escucha, se respeta y se transforma
+        </h2>
+
+        <div class="space-y-5 body-lg text-[var(--color-text-muted)]" style="margin-bottom: 2rem;">
+          <p style="margin-bottom: 1rem;">
+            Soy Jor, profe de Educación Física y fundadora de Flexo Pilates.
+            Desde el primer día sentí que el movimiento era mucho más que ejercicio.
+            Es presencia, es volver al cuerpo, es sanar. Es habitarte.
+          </p>
+          <p style="margin-bottom: 1rem;">
+            Durante estos años acompañé a muchas personas a reconectarse con su fuerza,
+            su eje y su bienestar. Vi cómo el Pilates cambia posturas, dolores,
+            emociones… y también miradas internas.
+          </p>
+          <p style="margin-bottom: 1rem;">
+            Hoy celebro este camino. Uno que no fue fácil, pero sí profundamente verdadero.
+            Porque cada clase, cada paso, cada historia compartida, me recuerda que
+            <strong class="text-[var(--color-text)]">el movimiento cura y te hace más feliz.</strong>
+          </p>
+          <p class="italic text-[var(--color-text)]" style="margin-bottom: 1rem;">
+            Gracias por estar acá. Bienvenida a Flexo.
+          </p>
+        </div>
+
+        <div class="mt-10">
+          <a
+            href={`${import.meta.env.BASE_URL}#contacto`}
+            class="inline-flex btn-outline"
+          >
+            Conocer el estudio
+          </a>
+        </div>
+      </div>
+
+      <!-- Imágenes -->
+      <div class="grid grid-cols-2 gap-4 fade-in">
+        <div class="rounded-[var(--radius-lg)] overflow-hidden aspect-[2/5]">
+          <Image
+            src={profes1Img}
+            alt="Jor, fundadora y profesora de Flexo Pilates"
+            loading="lazy"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+        <div class="rounded-[var(--radius-lg)] overflow-hidden aspect-[2/5] mt-14" style="margin-top: 3.5rem;">
+          <Image
+            src={profes2Img}
+            alt="Profesoras de Flexo Pilates"
+            loading="lazy"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,133 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const base = import.meta.env.BASE_URL;
+const navLinks = [
+  { href: `${base}#nosotras`, label: 'Nosotras' },
+  { href: `${base}#servicios`, label: 'Servicios' },
+  { href: `${base}#galeria`, label: 'Galería' },
+  { href: `${base}#testimonios`, label: 'Testimonios' },
+  { href: `${base}#ubicacion`, label: 'Ubicacion' },
+  { href: `${base}#contacto`, label: 'Contacto' },
+];
+---
+
+<header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <nav class="flex items-center justify-between px-6 lg:px-12 py-4 w-full">
+
+    <!-- Logo -->
+    <a href={base} aria-label="Flexo Pilates — Inicio" style="margin-left: 1rem; margin-top: .5rem; margin-bottom: .5rem;">
+      <img
+        src={`${base}/logo.svg`}
+        alt="Flexo Pilates"
+        class="nav-logo h-12 w-auto transition-all duration-300" 
+      />
+    </a>
+
+    <!-- Links desktop -->
+    <ul class="hidden md:flex gap-6 items-center">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class="nav-link label-upper hover:opacity-60 transition-opacity duration-200"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA desktop + hamburger mobile -->
+    <div class="flex items-center gap-4" style="margin-right: 1rem;">
+      <a
+        href="https://wa.me/542616261722?text=Hola%20Flexo%2C%20quiero%20consultar%20sobre%20las%20clases"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-cta hidden md:inline-flex btn-primary"
+        aria-label="Contactar por WhatsApp"
+      >
+        Reservar
+      </a>
+
+      <button
+        id="menu-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        class="md:hidden flex flex-col gap-1.5 p-1"
+      >
+        <span class="ham-line block w-6 h-0.5 transition-all duration-300"></span>
+        <span class="ham-line block w-6 h-0.5 transition-all duration-300"></span>
+        <span class="ham-line block w-6 h-0.5 transition-all duration-300"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden flex-col items-center gap-5 px-6 pb-6 bg-[var(--color-surface)]"
+  >
+    {navLinks.map(link => (
+      <a
+        href={link.href}
+        class="label-upper text-[var(--color-text)] hover:text-[var(--color-primary)] py-3 w-full text-center transition-colors"
+      >
+        {link.label}
+      </a>
+    ))}
+    <a
+      href="https://wa.me/542616261722?text=Hola%20Flexo%2C%20quiero%20consultar%20sobre%20las%20clases"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-2 flex justify-center btn-primary"
+      style="margin-bottom: 1rem;"
+    >
+      Reservar por WhatsApp
+    </a>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  const toggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = !mobileMenu?.classList.contains('hidden');
+    if (isOpen) {
+      mobileMenu?.classList.add('hidden');
+      mobileMenu?.classList.remove('flex');
+      toggle.setAttribute('aria-expanded', 'false');
+    } else {
+      mobileMenu?.classList.remove('hidden');
+      mobileMenu?.classList.add('flex');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+      mobileMenu?.classList.remove('flex');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+<style>
+  #main-nav { background: transparent; }
+
+  /* Nav scrolled → fondo + colores normales */
+  #main-nav {
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    backdrop-filter: blur(var(--nav-blur));
+    border-bottom: 1px solid var(--color-border);
+  }
+  #main-nav .nav-logo  { color: var(--color-text); }
+  #main-nav .nav-link  { color: var(--color-text); }
+  #main-nav .nav-cta   { background-color: var(--color-primary); color: var(--color-surface); border: none; }
+  #main-nav .nav-cta:hover { background-color: var(--color-primary-dark); transform: translateY(-1px); }
+  #main-nav .ham-line  { background-color: var(--color-primary-dark); }
+</style>

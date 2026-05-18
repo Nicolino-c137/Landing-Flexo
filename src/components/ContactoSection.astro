@@ -1,0 +1,132 @@
+---
+---
+
+<section id="contacto" class="section-pad bg-[var(--color-surface)]" style="padding-top: 5rem; padding-bottom: 5rem;">
+  <div class="section-container">
+
+    <div class="text-center mb-12 fade-in" style="margin-bottom: 1.5rem;">
+      <p class="label-upper text-[var(--color-primary)] mb-4">Contacto</p>
+      <h2 class="heading-xl text-[var(--color-text)] mb-4" style="margin-bottom: 1.5rem;">
+        ¿Lista para empezar?
+      </h2>
+      <p class="body-lg text-[var(--color-text-muted)]">
+        Completá el formulario y te escribimos por WhatsApp a la brevedad.
+      </p>
+    </div>
+
+    <div class="flex justify-center">
+      <div class="w-full max-w-2xl">
+        <form id="contact-form" class="fade-in space-y-5" novalidate>
+
+          <div class="grid sm:grid-cols-2 gap-5" style="margin-bottom: 1.5rem;">
+            <div class="flex flex-col gap-2">
+              <label for="nombre" class="label-upper text-[var(--color-text-muted)]">Nombre</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Tu nombre"
+                required
+                class="form-input"
+              />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="apellido" class="label-upper text-[var(--color-text-muted)]">Apellido</label>
+              <input
+                type="text"
+                id="apellido"
+                name="apellido"
+                placeholder="Tu apellido"
+                class="form-input"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2" style="margin-bottom: 1.5rem;">
+            <label for="mensaje" class="label-upper text-[var(--color-text-muted)]">Mensaje</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              placeholder="¿Tenés alguna consulta sobre horarios, modalidades o tu primera clase?"
+              required
+              class="form-input resize-none"
+            ></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: center;">
+            <button
+            type="submit"
+            id="submit-btn"
+            class="flex btn-primary"
+            >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Enviar por WhatsApp
+            </button>
+          </div>
+
+          <p id="form-status" role="status" aria-live="polite" class="text-center text-sm hidden"></p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const btn  = document.getElementById('submit-btn') as HTMLButtonElement | null;
+  const status = document.getElementById('form-status');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form || !btn || !status) return;
+
+    const nombre  = (form.querySelector('#nombre')  as HTMLInputElement)?.value.trim();
+    const apellido = (form.querySelector('#apellido') as HTMLInputElement)?.value.trim();
+    const mensaje = (form.querySelector('#mensaje') as HTMLTextAreaElement)?.value.trim();
+
+    if (!nombre || !apellido || !mensaje) {
+      status.textContent = 'Completá tu nombre, apellido y mensaje antes de enviar.';
+      status.className = 'text-center text-sm text-[#C0392B]';
+      return;
+    }
+
+    const lineas = [
+      `Hola! Me llamo *${nombre}* *${apellido}*. *Consulta:*`,
+      mensaje,
+    ].filter(l => l !== undefined);
+
+    const texto = encodeURIComponent(lineas.join('\n'));
+    window.open(`https://wa.me/542616261722?text=${texto}`, '_blank');
+
+    status.textContent = '¡Listo! Se abrió WhatsApp con tu mensaje.';
+    status.className = 'text-center text-sm text-[#5B7A5A]';
+    form.reset();
+  });
+</script>
+
+<style>
+  .form-input {
+    width: 100%;
+    padding: 0.875rem 1.125rem;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+  }
+  .form-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.6;
+  }
+</style>
